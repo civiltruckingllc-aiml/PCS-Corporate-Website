@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Call Review | BankAssist AI</title><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="call-review.css"><script type="module" src="call-review.js"></script></head>
+<body><div class="shell"><aside><a class="brand" href="../index.html"><span>BA</span> BankAssist AI</a><nav aria-label="Workspace"><a href="../index.html">Overview</a><a href="call-review.html" aria-current="page">Call review</a></nav><small>Synthetic calls · PCS demo</small></aside>
+<main><h1>Call review</h1><p class="intro">Listen to a fictional call, bookmark coaching moments, and grade the agent’s response.</p>
+<label for="call">Recording</label> <select id="call"><option value="dispute">Unauthorized card charge</option><option value="deposit">Pending mobile deposit</option></select>
+<div class="columns">
+<section class="panel"><h2 id="call-title"></h2><audio id="recording" controls preload="metadata"></audio>
+<details><summary>Read the transcript</summary><ol id="transcript"></ol></details>
+<form id="note-form"><label for="note">Feedback at the current playback time</label><textarea id="note" required maxlength="500" rows="2" placeholder="What went well or what should change?"></textarea><button>Add timestamped note</button></form><ul id="notes"></ul></section>
+<section class="panel"><h2>Supervisor scorecard</h2><form id="grade"><p class="intro">1 needs improvement · 3 meets expectations · 5 excellent</p><div id="criteria"></div>
+<details class="review-guide"><summary>Scoring guide</summary><dl>
+<dt>Empathy</dt><dd>1 · Dismisses the concern. 3 · Acknowledges it. 5 · Acknowledges the specific impact and takes ownership of helping.</dd>
+<dt>Accuracy</dt><dd>1 · Gives incorrect or unsupported information. 3 · Gives accurate information with minor omissions. 5 · Verifies facts and explains what can be confirmed.</dd>
+<dt>Next steps</dt><dd>1 · Leaves the customer without direction. 3 · Gives a usable next step. 5 · Explains who will act, what to expect, and where to check for updates.</dd>
+</dl></details><label for="feedback">Overall agent feedback</label><textarea id="feedback" required maxlength="1200" rows="4"></textarea><p>Average score <output id="score">—</output></p><button>Save review</button></form>
+<p id="status" role="status">Saved reviews stay in this browser.</p><details id="agent-view" hidden><summary>Preview what the agent would see</summary><p id="agent-score"></p><p id="agent-feedback"></p><ul id="agent-notes"></ul><button id="download-review" type="button" class="subtle">Download review</button></details><details class="review-guide"><summary>Compare with example coaching</summary><p id="example-coaching"></p></details></section>
+</div></main></div></body></html>

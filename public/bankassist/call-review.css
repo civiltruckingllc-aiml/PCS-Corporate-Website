@@ -1,0 +1,11 @@
+audio{width:100%;margin-bottom:.8rem}
+main form{display:block}
+textarea{display:block;width:100%;margin:.35rem 0 .8rem;padding:.65rem;border:1px solid #849c97;border-radius:.4rem;font:inherit;resize:vertical}
+#criteria{display:grid;gap:.5rem;margin-bottom:1rem}
+#criteria label{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#notes li,#agent-notes li{margin:.5rem 0;overflow-wrap:anywhere}
+#agent-feedback{white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer}
+.review-guide{background:#eff7f3;border-radius:.5rem;padding:.7rem;margin:.65rem 0}
+.review-guide dt{font-weight:650}
+.review-guide dd{margin:.25rem 0 .75rem;line-height:1.5}
