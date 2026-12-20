@@ -14,6 +14,8 @@ function showQuote(){
  summary.hidden=!services.value.includes(' — ');
  summary.textContent=summary.hidden?'':services.value;
 }
+const requestedService=new URLSearchParams(location.search).get('service');
+if(requestedService==='assessment'){services.value='Business & AI Assessment — $499';showQuote();}
 services.addEventListener('change',showQuote);
 form.addEventListener('reset',()=>{summary.hidden=true;summary.textContent='';});
 
