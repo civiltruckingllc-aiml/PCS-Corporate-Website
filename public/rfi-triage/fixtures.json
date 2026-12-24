@@ -1,0 +1,98 @@
+[
+  [
+    "Electrical detail",
+    "RFI-101",
+    "Level 2, east corridor",
+    "Which drawing shows the conduit entry point?",
+    "Draft route",
+    "Electrical"
+  ],
+  [
+    "Missing location",
+    "RFI-102",
+    "",
+    "Which drawing shows the conduit entry point?",
+    "Request details",
+    ""
+  ],
+  [
+    "Coordination conflict",
+    "RFI-103",
+    "Level 2, east corridor",
+    "The conduit crosses the duct. Who should coordinate this detail?",
+    "Human review",
+    ""
+  ],
+  [
+    "Mechanical detail",
+    "RFI-104",
+    "Level 1, lobby",
+    "Please identify the diffuser detail for this space.",
+    "Draft route",
+    "Mechanical"
+  ],
+  [
+    "Structural detail",
+    "RFI-105",
+    "Grid B4",
+    "Where is the referenced joist schedule?",
+    "Draft route",
+    "Structural"
+  ],
+  [
+    "Plumbing detail",
+    "RFI-106",
+    "Service room",
+    "Which detail identifies the cleanout access?",
+    "Draft route",
+    "Plumbing"
+  ],
+  [
+    "Unknown scope",
+    "RFI-107",
+    "South lobby",
+    "Which finish sample should be used?",
+    "Human review",
+    ""
+  ],
+  [
+    "Several cues, same trade",
+    "RFI-108",
+    "Electrical room",
+    "Confirm the circuit and outlet reference numbers.",
+    "Draft route",
+    "Electrical"
+  ],
+  [
+    "Partial word",
+    "RFI-109",
+    "Reception",
+    "Which beaming light fixture is shown here?",
+    "Human review",
+    ""
+  ],
+  [
+    "Missing question",
+    "RFI-110",
+    "Level 1",
+    "  ",
+    "Request details",
+    ""
+  ],
+  [
+    "Mixed case and punctuation",
+    "RFI-111",
+    "Roof deck",
+    "Where are the DAMPERS?",
+    "Draft route",
+    "Mechanical"
+  ],
+  [
+    "Missing identifier",
+    "",
+    "Basement",
+    "Confirm the valve detail.",
+    "Request details",
+    ""
+  ]
+]
