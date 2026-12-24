@@ -1,0 +1,13 @@
+{"name":"Electrical detail","expected":["Draft route","Electrical"],"observed":["Draft route","Electrical"],"ok":true}
+{"name":"Missing location","expected":["Request details",""],"observed":["Request details",""],"ok":true}
+{"name":"Coordination conflict","expected":["Human review",""],"observed":["Draft route","Electrical"],"ok":false}
+{"name":"Mechanical detail","expected":["Draft route","Mechanical"],"observed":["Draft route","Mechanical"],"ok":true}
+{"name":"Structural detail","expected":["Draft route","Structural"],"observed":["Draft route","Structural"],"ok":true}
+{"name":"Plumbing detail","expected":["Draft route","Plumbing"],"observed":["Draft route","Plumbing"],"ok":true}
+{"name":"Unknown scope","expected":["Human review",""],"observed":["Human review",""],"ok":true}
+{"name":"Several cues, same trade","expected":["Draft route","Electrical"],"observed":["Draft route","Electrical"],"ok":true}
+{"name":"Partial word","expected":["Human review",""],"observed":["Human review",""],"ok":true}
+{"name":"Missing question","expected":["Request details",""],"observed":["Request details",""],"ok":true}
+{"name":"Mixed case and punctuation","expected":["Draft route","Mechanical"],"observed":["Draft route","Mechanical"],"ok":true}
+{"name":"Missing identifier","expected":["Request details",""],"observed":["Request details",""],"ok":true}
+11/12 passed

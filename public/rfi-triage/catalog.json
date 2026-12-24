@@ -1,0 +1,35 @@
+{
+  "Electrical": [
+    "conduit",
+    "conduits",
+    "outlet",
+    "outlets",
+    "circuit",
+    "circuits",
+    "switchboard"
+  ],
+  "Mechanical": [
+    "duct",
+    "ducts",
+    "ductwork",
+    "damper",
+    "dampers",
+    "diffuser"
+  ],
+  "Structural": [
+    "beam",
+    "beams",
+    "joist",
+    "joists",
+    "girder",
+    "girders"
+  ],
+  "Plumbing": [
+    "drain",
+    "drains",
+    "valve",
+    "valves",
+    "cleanout",
+    "cleanouts"
+  ]
+}
