@@ -1,0 +1,9 @@
+{
+  "name":"pcs-document-scene",
+  "private":true,
+  "version":"1.0.0",
+  "type":"module",
+  "scripts":{"build":"esbuild src/render.ts --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../public/assets/pcs-world.js"},
+  "dependencies":{"three":"0.180.0"},
+  "devDependencies":{"esbuild":"0.27.7"}
+}
