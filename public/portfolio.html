@@ -10,6 +10,57 @@
 <link rel="stylesheet" href="assets/corporate.css">
 <script src="assets/navigation.js" defer></script>
 
+<style>
+.portfolio #portfolio{padding-top:clamp(34px,4vw,72px)}
+.portfolio h1{font-size:clamp(2.7rem,5.2vw,5rem)}
+.portfolio h1+p{margin-top:14px}
+#showcase{display:grid;grid-template-columns: minmax(240px,26%) 1fr;border:1px solid #425870;margin:clamp(28px,3vw,52px) 0 0;background:#0b1726;border-radius:10px;overflow:hidden}
+#showcase[hidden],#portfolio [hidden]{display:none!important}
+.picker{padding:30px 0 14px;background:#0d1c2e;border-right:1px solid var(--line)}
+.picker h2{font:650 .75rem/1.4 Source,Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#adceef;padding:0 26px 18px}
+.choices button{display:flex;gap:14px;align-items:center;border:none;text-align:left;font-weight:540;background:none;padding:17px 24px;width:100%;min-height:62px;color:var(--ink);border-left:3px solid transparent}
+.choices button+button{border-top:1px solid var(--line)}
+.choices small{font:500 .74rem/1.4 ui-monospace,monospace;color:#9cb6d3}
+.choices button:hover,.filters button:hover{background-color:#1b3551;color:white}
+.choices button[aria-pressed=true]{background:#1d354e;color:#fff;border-left-color:var(--accent)}
+.choices button[aria-pressed=true] small{color:var(--accent)}
+.choices button:focus-visible{outline-offset:-4px}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,3vw,62px);padding:clamp(28px,3.3vw,70px);background:radial-gradient(ellipse at right,#143859,transparent 79%)}
+.brief .eyebrow{margin-bottom:14px}
+.brief h3{font-size:clamp(2rem,3.35vw,3.9rem)}
+.brief p{margin:14px 0 24px;max-width:38ch}
+.brief .button{font-size:.96rem;padding:14px 19px;gap:24px}
+.proof{border:1px solid #80bafa54;border-radius:7px;box-shadow:0 18px 32px #0003;background:#081521;overflow:hidden;font:500 .74rem/1.4 ui-monospace,monospace}
+.proof-label,#caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;color:#c3d8ec}
+.proof-label b{font-weight:500;color:#acdbff}
+.signal{height:clamp(120px,11vw,200px);display:flex;align-items:center;gap:1.2%;padding:18px;background-color:#10253c;background-image:linear-gradient(#aed0ff0f 1px,transparent 1px),linear-gradient(90deg,#aed0ff0f 1px,transparent 1px);background-size:22px 22px}
+.signal i{flex:1;display:block;border-radius:6px;background:#79bcfa}
+.signal i.mark{background:var(--accent)}
+#caption{color:#edf6ff}
+.library-head,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.library-head{justify-content:space-between;margin-top:clamp(50px,6vw,104px);gap:24px}
+.library-head h2{font-size:clamp(1.85rem,3vw,3rem)}
+.filters button{font-size:.9rem;border:1px solid #657990;border-radius:28px;min-height:44px;padding:7px 18px;background:transparent;color:var(--ink)}
+.filters [aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--bg)}
+#matches{font-size:.85rem;color:#adc6df;margin-top:16px}
+#projects{margin-top:24px}
+#projects .card{position:relative}
+#projects .card:target{border-top-color:var(--accent)}
+@media(max-width:1100px){.feature{grid-template-columns:1fr}.proof{display:none}.brief{max-width:50ch}}
+@media(max-width:760px){
+ #showcase{grid-template-columns:100%}
+ .picker{padding:19px 18px 0;border:0}
+ .picker h2{padding:0 0 12px}
+ .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .choices button,.choices button+button{padding:10px;min-height:48px;font-size:.92rem;line-height:1.22;border:1px solid #597490;border-radius:5px}
+ .choices button[aria-pressed=true]{border-color:var(--accent)}
+ .choices small{display:none}
+ .feature{padding:24px 18px;background:linear-gradient(#0d1c2e,#0a1525)}
+ .filters{gap:8px}
+ .filters button{font-size:.86rem;padding-inline:13px}
+}
+@media(prefers-reduced-motion:no-preference){.signal i{transition:height .25s ease,background-color .25s ease}}
+</style>
 </head>
 <body class="portfolio">
 <a href="#top" class="skip">Skip to content</a>
@@ -20,9 +71,38 @@
 </div></header>
 <main id="top" tabindex="-1">
 <section id="portfolio"><div class="wrap">
-<div class="eyebrow">Our work</div><h1>Products and research</h1>
-<p>Our first carrier pilot focuses on back-office work. The portfolio also includes capstone projects, demonstrations with sample data, and research simulations.</p>
-<div class="grid">
+<div class="eyebrow">Our work</div>
+<h1>Software in action</h1>
+<p class="lead">Try a workflow with sample data, then explore the full collection of pilots, prototypes and research.</p>
+<div id="showcase" aria-label="Interactive project guide" role="region" hidden>
+ <div class="picker">
+  <h2>Choose a demo</h2>
+  <div class="choices" role="group" aria-label="Demo previews"></div>
+ </div>
+ <div class="feature">
+  <div class="brief" aria-live="polite" aria-atomic="true">
+   <div class="eyebrow" id="type"></div>
+   <h3 id="project"></h3>
+   <p id="objective"></p>
+   <a id="launch" class="button" href="#collection">Open demo <span aria-hidden="true"></span></a>
+  </div>
+  <div class="proof" aria-hidden="true">
+   <div class="proof-label"><b>Illustration</b><span id="series"></span></div>
+   <div class="signal"></div>
+   <div id="caption"></div>
+  </div>
+ </div>
+</div>
+<div class="library-head" id="collection"><h2>Project directory</h2>
+ <div class="filters" role="group" aria-label="Filter project directory" hidden>
+  <button type="button" aria-pressed="true" data-view="all">All</button>
+  <button type="button" aria-pressed="false" data-view="demo">Interactive</button>
+  <button type="button" aria-pressed="false" data-view="pilot">In development</button>
+  <button type="button" aria-pressed="false" data-view="research">Capstone</button>
+ </div>
+</div>
+<div id="matches" role="status"></div>
+<div class="grid" id="projects">
 <article class="card"><span class="status">Engineering projects · Assisted prototype</span><h2 class="item-title">Construction RFI triage</h2><p>Route a sample construction request, inspect a multi-trade failure, and replay the regression test that caught it.</p><a href="rfi-triage/index.html">Try the prototype and read the case study</a></article>
 <article class="card"><span class="status">Capstone</span><h2 class="item-title">FleetMind AI</h2><p>Estimates late dispatch risk from shipment details. The Random Forest scored 0.667 F1 on held-out public DataCo records, grouped by order for evaluation.</p><a href="https://github.com/civiltruckingllc-aiml/FleetMind-AI-2">View source and evaluation</a></article>
 <article class="card"><span class="status">Pilot in development</span><h2 class="item-title">Carrier Flow AI</h2><p>Helps small carriers track proof of delivery, flag missing paperwork, and follow invoices from submission to payment. Five carriers told us they are willing to test it once available.</p><a href="https://carrier-flow-ai-showcase.onrender.com/">Explore the Carrier Flow concept</a></article>
@@ -39,4 +119,75 @@
  <nav aria-label="Footer"><a href="about.html#leadership">Leadership</a><a href="contact.html">Contact</a><a href="investors.html">Investors &amp; Innovation</a></nav>
 </div></footer>
 
+<script>
+(() => {
+ const el = id => document.getElementById(id);
+ const cards = Array.from(el('projects').querySelectorAll('article'));
+ const demos = [
+   ['call-review.html','Call review','Find the moment a coach should revisit. Compare the sample call with the supervisor’s scorecard.', 'Call recording', 'Coaching segment', [2,5,10,12,6,13,22,12,4,6,5,25,38,28,51,36,20,24,5,7,3,9,25,47,78,62,39,30,52,48,29,12,6,11,23,34,17,6,3,8,13,19,15,12,5,3,5,2], 22,32],
+   ['demo.html','Lead follow-up','Take a missed inquiry through a draft response and see where the owner reviews the next step.', 'Service inquiry', 'Owner review', [95,95,95,62,62,62,40,40,40,30,30,30], 9,12],
+   ['triage/index.html','Construction','Route a sample request, then replay the test that caught a routing mistake involving multiple trades.', 'Routing checks', 'Regression test', [25,30,35,40,45,50,55,60,65,70,75,80,85,90], 10,14],
+   ['grip.html','Prosthetics','Change a simulated muscle signal and see how the virtual hand responds. No hardware is connected.', 'Virtual hand', 'Grip signal', [5,5,6,10,14,19,30,44,60,78,88,92,90,85,80,83,79,72,63,50,37,22,18,9,6,5],7,19]
+ ];
+ const picks = demos.map(([suffix]) => cards.find(card => {
+   const link = card.querySelector('a');
+   return link && link.getAttribute('href').endsWith(suffix);
+ }));
+ const controls = document.querySelector('.choices');
+ const filters = document.querySelector('.filters');
+ const select = index => {
+   const card = picks[index];
+   const [,label,task,series,caption,bars,start,end] = demos[index];
+   for(const [i,b] of Array.from(controls.children).entries()) b.setAttribute('aria-pressed',String(i===index));
+   el('type').textContent = card.querySelector('.status').textContent;
+   el('project').textContent = card.querySelector('h2').textContent;
+   el('objective').textContent = task;
+   el('launch').href = card.querySelector('a').getAttribute('href');
+   el('launch').setAttribute('aria-label','Open '+label+' demo');
+   el('series').textContent = series;
+   el('caption').textContent = caption;
+   document.querySelector('.signal').replaceChildren(...bars.map((value,i) => {
+     const bar = document.createElement('i');
+     bar.style.height = value+'%';
+     if(i>=start && i<end) bar.className = 'mark';
+     return bar;
+   }));
+ };
+ if(picks.every(Boolean)){
+   demos.forEach(([,label],i)=>{
+     const b = document.createElement('button');
+     b.type = 'button';
+     const n = document.createElement('small');
+     n.setAttribute('aria-hidden','true');
+     n.textContent = String(i+1).padStart(2,'0');
+     b.append(n,label);
+     b.addEventListener('click',()=>select(i));
+     controls.append(b);
+   });
+   select(0);
+   el('showcase').hidden = false;
+ }
+ function filter(view){
+   let count = 0;
+   for(const card of cards){
+     const kind = picks.includes(card) ? 'demo' :
+       /capstone/i.test(card.querySelector('.status').textContent) ? 'research' : 'pilot';
+     card.hidden = view !== 'all' && kind !== view;
+     if(!card.hidden) count++;
+   }
+   for(const b of filters.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.view===view));
+   el('matches').textContent = count+' of '+cards.length+' projects';
+ }
+ filters.addEventListener('click',e=>{
+   const b=e.target.closest('button[data-view]');
+   if(b) filter(b.dataset.view);
+ });
+ filter('all');
+ filters.hidden = false;
+ window.addEventListener('hashchange',()=>{
+   const target=cards.find(c=>c.id && '#'+c.id===location.hash);
+   if(target && target.hidden){filter('all');target.scrollIntoView();}
+ });
+})();
+</script>
 </body></html>
