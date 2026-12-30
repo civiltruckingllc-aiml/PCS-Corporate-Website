@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f19">
 <title>Portfolio | PCS Enterprise Solutions</title>
-<meta name="description" content="Explore PCS software pilots, AI prototypes and interactive demonstrations with sample data.">
+<meta name="description" content="Explore PCS software projects, AI prototypes and interactive demonstrations with sample data.">
 <link rel="preload" href="fonts/barlow-semicondensed-semibold.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="assets/corporate.css">
@@ -96,7 +96,7 @@
 <section id="portfolio"><div class="wrap">
 <div class="eyebrow">Our work</div>
 <h1>Software in action</h1>
-<p class="lead">Try a workflow with sample data, then explore the full collection of pilots, prototypes and research.</p>
+<p class="lead">Try a workflow with sample data, then explore the full collection of engineering projects and research.</p>
 <div id="showcase" aria-label="Interactive project guide" role="region" hidden>
  <div class="picker">
   <h2>Choose a demo</h2>
@@ -117,14 +117,13 @@
   <button type="button" aria-pressed="true" data-view="all">All</button>
   <button type="button" aria-pressed="false" data-view="demo">Interactive</button>
   <button type="button" aria-pressed="false" data-view="pilot">In development</button>
-  <button type="button" aria-pressed="false" data-view="research">Capstone</button>
  </div>
 </div>
 <div id="matches" role="status"></div>
 <div class="grid" id="projects">
 <article class="card"><span class="status">Engineering projects · Assisted prototype</span><h2 class="item-title">Construction RFI triage</h2><p>Route a sample construction request, inspect a multi-trade failure, and replay the regression test that caught it.</p><a href="rfi-triage/index.html">Try the prototype and read the case study</a></article>
-<article class="card"><span class="status">Capstone</span><h2 class="item-title">FleetMind AI</h2><p>Estimates late dispatch risk from shipment details. The Random Forest scored 0.667 F1 on held-out public DataCo records, grouped by order for evaluation.</p><a href="https://github.com/civiltruckingllc-aiml/FleetMind-AI-2">View source and evaluation</a></article>
-<article class="card"><span class="status">Pilot in development</span><h2 class="item-title">Carrier Flow AI</h2><p>Helps small carriers track proof of delivery, flag missing paperwork, and follow invoices from submission to payment. Five carriers told us they are willing to test it once available.</p><a href="https://carrier-flow-ai-showcase.onrender.com/">Explore the Carrier Flow concept</a></article>
+
+
 <article class="card" id="estimating"><span class="status">Prototype</span><h2 class="item-title">PCS Estimate AI</h2><p>Helps contractors turn an estimate into a customer proposal with automated pricing and PDF generation.</p></article>
 <article class="card"><span class="status">Interactive demo</span><h2 class="item-title">BankAssist AI</h2><p>Explore a banking quality-review workspace with fictional call recordings, timestamped coaching notes, supervisor scorecards, and downloadable agent feedback.</p><a href="bankassist/call-review.html">Try the Call Review demo</a></article>
 <article class="card"><span class="status">Interactive demo</span><h2 class="item-title">Revenue Recovery AI</h2><p>Shows how service businesses can capture missed inquiries, draft follow-ups, and propose appointments with owner review.</p><a href="demo.html">Try the sample lead workflow</a></article>
@@ -198,7 +197,7 @@
    let count = 0;
    for(const card of cards){
      const kind = picks.includes(card) ? 'demo' :
-       /capstone/i.test(card.querySelector('.status').textContent) ? 'research' : 'pilot';
+       'pilot';
      card.hidden = view !== 'all' && kind !== view;
      if(!card.hidden) count++;
    }
